@@ -117,7 +117,7 @@
         <h1>Privacy Policy</h1>
 
         <p><strong>Effective date:</strong> May 14, 2026<br />
-        <strong>Last updated:</strong> May 14, 2026</p>
+        <strong>Last updated:</strong> December 11, 2026</p>
 
         <p>D-Fine is built around a simple idea: your health data belongs to you. This Privacy Policy explains, in plain language, what data the app handles, where it goes, and what choices you have. If anything here is unclear, write to us at <a href="mailto:info@airbagstudio.it">info@airbagstudio.it</a>.</p>
 
@@ -135,9 +135,9 @@
 
         <p>Most of what D-Fine does happens entirely on your iPhone and Apple Watch, with no data leaving your device.</p>
 
-        <p><strong>Apple Health.</strong> With your permission, the app reads from Apple Health: time in daylight, outdoor workouts (including their GPS routes), dietary vitamin D entries, and — only if you allow it — your date of birth, biological sex, body mass and height. Date of birth is converted on-device to an age in years. Body mass and height are converted to a BMI band (e.g. "18.5–24.9"); the raw values are never stored. Biological sex is read once and stored as a category. The app may also write vitamin D supplement entries back to your Apple Health (only the ones you log yourself).</p>
+        <p><strong>Apple Health.</strong> With your permission, the app reads from Apple Health: time in daylight, outdoor workouts (including their GPS routes), dietary vitamin D entries, and — only if you allow it — your date of birth, biological sex, body mass and height. Date of birth is converted on-device to an age in years. Body mass and height are converted to a BMI band (e.g. "18.5–24.9"); the raw values are never stored. Biological sex is read once and stored as a category. The app may also write vitamin D supplement entries back to your Apple Health (only the ones you log yourself, in the app or from the D-Fine app on your Apple Watch, which passes them to your iPhone).</p>
 
-        <p><strong>Location.</strong> With your permission, the app reads your location at <strong>kilometer-level accuracy</strong> to look up the UV index for your area. Coordinates are also extracted from the GPS routes of your past outdoor workouts (read via Apple Health) so we can compute how much vitamin D you synthesized during each one.</p>
+        <p><strong>Location.</strong> With your permission, the app asks iOS for your location at <strong>kilometer-level accuracy</strong> to look up the UV index for your area. Coordinates are also extracted from the GPS routes of your past outdoor workouts (read via Apple Health) so we can compute how much vitamin D you synthesized during each one.</p>
 
         <p><strong>Skin profile and preferences.</strong> Information you enter yourself — skin type, typical clothing coverage, SPF, notification preferences — is stored on your device.</p>
 
@@ -147,7 +147,7 @@
 
         <h2>Data we may send off your device</h2>
 
-        <p>Two categories of data leave your device, and you control both.</p>
+        <p>Three categories of data leave your device.</p>
 
         <h3>1. Weather and UV index lookups (necessary for the app to work)</h3>
 
@@ -155,12 +155,20 @@
 
         <ul>
           <li><strong>Apple WeatherKit</strong> (for current and same-day forecasts), governed by Apple's privacy policy.</li>
-          <li><strong>Visual Crossing Weather</strong> (for historical UV data, e.g. for past workouts), an independent weather data provider.</li>
+          <li><strong>Visual Crossing Weather</strong> (for historical UV data, e.g. for past days and past workouts), an independent weather data provider. These requests go through our own server at <code style="font-family: monospace; font-size: 0.9em; background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 3px;">https://d-fine.vercel.app</code>, which forwards them to Visual Crossing so that no weather service key is stored in the app. Our server keeps no record of who made a request; the weather answer for a place and date may be cached for a short time to avoid repeated lookups.</li>
         </ul>
 
-        <p>In both cases the request contains your <strong>coordinates rounded to two decimal places</strong> (roughly one kilometer of precision) and the date range. No identifier, no name, no health data is sent.</p>
+        <p>Each request contains the <strong>coordinates of the place</strong> (your current location, as provided by iOS at kilometer-level accuracy, or a point on the route of a past workout) and the date range. No identifier, no name, no health data is sent.</p>
 
-        <h3>2. Anonymous data sharing (strictly opt-in)</h3>
+        <h3>2. Crash reports</h3>
+
+        <p>If the app crashes or hits a serious error, it sends a technical report to <strong>Sentry</strong> (Functional Software, Inc.), the service we use to find and fix bugs. A report contains the error and the code path where it happened (stack trace), the app version, the iPhone model, the iOS version, and basic technical state such as memory and battery level. It may also include a short trail of recent technical events inside the app (for example, which screen was open).</p>
+
+        <p>Crash reports <strong>do not contain</strong> your name, your Apple ID, your health data, your vitamin D values or your location, and the app is configured not to attach your IP address or any other personal identifier. They are not linked to your identity and are not used for tracking or advertising. Crash reports are sent regardless of the Anonymous data sharing switch below, because they are needed to keep the app working; they are kept for up to 90 days.</p>
+
+        <p>Sentry may process data in the European Union or in the United States. Transfers outside the European Economic Area are protected by Standard Contractual Clauses (GDPR Article 46) and/or the EU-US Data Privacy Framework. Sentry's data processing is governed by its own DPA available at sentry.io.</p>
+
+        <h3>3. Anonymous data sharing (strictly opt-in)</h3>
 
         <p>If — and only if — you turn on <strong>Anonymous data sharing</strong> during onboarding or in Settings, the app periodically sends an anonymous snapshot of your day to a backend operated by Airbag Studio Srl. This helps us improve the algorithm and understand aggregate patterns.</p>
 
@@ -190,7 +198,7 @@
 
         <ul>
           <li><strong>No advertising.</strong> D-Fine has no ads and does not use any advertising network or identifier.</li>
-          <li><strong>No third-party analytics SDKs.</strong> No Firebase, Mixpanel, Amplitude, Sentry, Crashlytics, PostHog, or anything similar.</li>
+          <li><strong>No third-party analytics SDKs.</strong> No Firebase, Mixpanel, Amplitude, Crashlytics, PostHog, or anything similar. The only third-party SDK is Sentry, used for crash reports as described above.</li>
           <li><strong>No social media trackers.</strong> D-Fine does not contact Facebook, Google, Twitter/X, TikTok, or any social platform.</li>
           <li><strong>No microphone, camera, contacts, photos, or calendar access.</strong> The app does not request these permissions.</li>
           <li><strong>No cookies.</strong> The app is not a website.</li>
@@ -247,7 +255,7 @@
 
         <hr />
 
-        <p class="footer-note"><em>Privacy Policy — D-Fine v1.0 — © 2026 Airbag Studio Srl. All rights reserved.</em></p>
+        <p class="footer-note"><em>Privacy Policy — D-Fine v1.1 — © 2026 Airbag Studio Srl. All rights reserved.</em></p>
 
       </div>
     </article>
